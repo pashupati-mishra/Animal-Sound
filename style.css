@@ -1,0 +1,312 @@
+:root {
+    --bg-color: #e0f7fa;
+    --primary-color: #ff9800;
+    --secondary-color: #4caf50;
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --error-color: #f44336;
+    --correct-color: #4caf50;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 40px 20px;
+    margin: auto;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Fredoka One', cursive;
+    color: #ff5722;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 0px #fff, 4px 4px 0px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+.chapter-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: #9c27b0;
+    margin-bottom: 15px;
+    background: #f3e5f5;
+    display: inline-block;
+    padding: 5px 20px;
+    border-radius: 20px;
+    border: 2px solid #ab47bc;
+}
+
+.score-board {
+    font-size: 1.5rem;
+    background: #fff;
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 3px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.controls {
+    margin-bottom: 20px;
+}
+
+.btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 0px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+    transform: translateY(6px);
+    box-shadow: 0 0px 0px rgba(0,0,0,0.2);
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #f57c00;
+}
+
+.secondary-btn {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.secondary-btn:hover {
+    background-color: #388e3c;
+}
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.animal-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    border: 5px solid transparent;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+}
+
+.animal-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    border-color: #ffeb3b;
+}
+
+.animal-card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+/* Fallback emoji styling */
+.animal-card .emoji {
+    font-size: 5rem;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.animal-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-top: 10px;
+    font-family: 'Fredoka One', cursive;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+.feedback-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.feedback-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.feedback-content {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    transform: scale(1);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.feedback-overlay.hidden .feedback-content {
+    transform: scale(0.8);
+}
+
+#feedback-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+#feedback-message {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    color: #555;
+    font-weight: bold;
+}
+
+/* State Classes */
+.correct {
+    border-color: var(--correct-color) !important;
+    animation: bounce 0.5s;
+}
+
+.wrong {
+    border-color: var(--error-color) !important;
+    animation: shake 0.5s;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-30px);}
+    60% {transform: translateY(-15px);}
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 2rem; }
+    .animal-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .animal-card { padding: 10px; }
+    .animal-card .emoji { font-size: 4rem; }
+}
+
+/* Screen Management Styling */
+.screen {
+    width: 100%;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.welcome-text {
+    font-size: 1.5rem;
+    color: #555;
+    font-weight: bold;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.menu-buttons .btn {
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    width: 280px;
+}
+
+.screen-title {
+    font-family: 'Fredoka One', cursive;
+    color: #9c27b0;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
